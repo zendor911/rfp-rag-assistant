@@ -1,0 +1,48 @@
+# RFP RAG Assistant Configuration
+
+llm:
+  # Active backend: ollama | claude | openai
+  backend: openai
+
+  ollama:
+    model: qwen2.5
+    base_url: http://localhost:11434
+    temperature: 0.3
+
+  claude:
+    model: claude-sonnet-4-20250514
+    temperature: 0.3
+    max_tokens: 2048
+
+  openai:
+    model: gpt-4o
+    temperature: 0.3
+    max_tokens: 2048
+
+chunking:
+  # Target chunk size in characters
+  chunk_size: 1000
+  # Overlap between consecutive chunks
+  chunk_overlap: 200
+  # Separators for recursive splitting (tried in order)
+  separators:
+    - "\n\n"
+    - "\n"
+    - ". "
+    - " "
+
+embedding:
+  # Sentence transformer model for local embeddings
+  model: all-MiniLM-L6-v2
+
+retrieval:
+  # Number of chunks to retrieve per query
+  top_k: 5
+  # Minimum cosine similarity threshold (0.0 - 1.0)
+  similarity_threshold: 0.3
+
+vectorstore:
+  # Directory for ChromaDB persistence
+  persist_directory: ./chroma_db
+  # Default collection name
+  default_collection: default
